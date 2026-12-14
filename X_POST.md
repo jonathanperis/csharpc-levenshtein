@@ -34,3 +34,4 @@ Everything is reproducible on Linux x86-64 with `./bench.sh` (verifies exact che
 - `csharpc` compiler: https://github.com/jonathanperis/csharpc
 - Architecture & docs: https://jonathanperis.dev/csharpc/
 - Standalone Levenshtein showcase (Track A + Track B): https://github.com/jonathanperis/csharpc-levenshtein
+- Official `bddicken/languages` PRs: https://github.com/bddicken/languages/pull/438 (`C# (csharpc LLVM)` target) & https://github.com/bddicken/languages/pull/439 (strict scalar WF optimization)
