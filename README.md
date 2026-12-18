@@ -81,3 +81,9 @@ Even though `track-b/Program.cs` contains **zero** SIMD intrinsics, `csharpc -O2
 # Specify custom csharpc binary path
 CSHARPC=/path/to/csharpc ./bench.sh
 ```
+
+`bench.sh` automatically downloads `levenshtein-words.txt` from the pinned commit of `bddicken/languages` and verifies its SHA-256 if it is not present locally.
+
+## License
+
+Project benchmark code and scripts (`track-a/`, `track-b/`, `bench.sh`): MIT — see [LICENSE](LICENSE). The external `levenshtein-words.txt` corpus is fetched on demand from [`bddicken/languages`](https://github.com/bddicken/languages) and is not redistributed in this repository.
