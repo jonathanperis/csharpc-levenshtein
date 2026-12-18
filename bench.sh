@@ -3,13 +3,42 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 CORPUS="$ROOT/levenshtein-words.txt"
+CORPUS_URL="https://raw.githubusercontent.com/bddicken/languages/48fce55eef1aab3d88cbc969ae0824d6fca31fcc/levenshtein/levenshtein-words.txt"
+CORPUS_SHA256="d56994d755a1c7f7e89a6a35994c58b448ea664e822fb8c81b30d7a7a34967cb"
 OUT="$ROOT/out"
 RUN_MS="${1:-10000}"
 WARMUP_MS="${2:-2000}"
 CSHARPC="${CSHARPC:-csharpc}"
 EXPECTED_SUM=554324
 
+sha256_file() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
+
+ensure_corpus() {
+  if [ ! -f "$CORPUS" ]; then
+    echo "Downloading levenshtein-words.txt from bddicken/languages (pinned commit)..."
+    if ! curl -fsSL "$CORPUS_URL" -o "$CORPUS.tmp"; then
+      rm -f "$CORPUS.tmp"
+      echo "ERROR: failed to download $CORPUS_URL (if offline, place the file at $CORPUS)." >&2
+      exit 1
+    fi
+    mv "$CORPUS.tmp" "$CORPUS"
+  fi
+  local actual
+  actual="$(sha256_file "$CORPUS")"
+  if [ "$actual" != "$CORPUS_SHA256" ]; then
+    echo "ERROR: SHA-256 mismatch for $CORPUS (expected $CORPUS_SHA256, got $actual)." >&2
+    exit 1
+  fi
+}
+
 mkdir -p "$OUT"
+ensure_corpus
 
 verify_and_print() {
   local label="$1"
